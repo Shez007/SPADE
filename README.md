@@ -1,9 +1,9 @@
 # SPADE
 **Autonomous indoor robot exploration and navigation**
 
-SPADE is a personal robotics project built around a differential-drive rover, a Raspberry Pi, an STM32 motor controller and an LD06 2D LiDAR. The navigation stack combines ROS 2, SLAM Toolbox and Nav2. This repository is a curated engineering snapshot of the robot subsystem, rather than the private desktop assistant or household map.
+SPADE is my independent robotics project. I built a differential-drive rover using a Raspberry Pi, an STM32 motor controller and an LD06 2D LiDAR, and use ROS 2, SLAM Toolbox and Nav2 for navigation. This repository focuses on my robot exploration and navigation work.
 
-[Project webpage](https://shez007.github.io/SPADE/) · [Exploration research](research/frontier_explorer.py) · [Frontier goal selection](robot/studio_navigation.py)
+[Project webpage](https://shez007.github.io/SPADE/) · [Exploration research](research/frontier_explorer.py) · [Frontier goal selection](robot/studio_navigation.py) · [Exploration test report (25 cases)](docs/EXPLORATION_TESTING.md)
 
 ## Engineering focus
 
@@ -41,6 +41,10 @@ flowchart TD
 - [robot/indoor_nav.yaml](robot/indoor_nav.yaml): proposed conservative indoor Nav2 parameter overlay; paired with two wait-only behavior trees.
 - [robot/camera_bridge.py](robot/camera_bridge.py): opt-in authenticated camera status and frames.
 - [robot/test_*.py](robot/): offline unit and contract tests, exercising real code with ROS interfaces stubbed.
+
+## Testing evidence
+
+I tested the robot in a narrow area roughly 25 times, adjusting parameters between runs. In my [exploration testing report](docs/EXPLORATION_TESTING.md), I explain my parameter changes and include a separate reproducible 25-case software experiment that I developed with ChatGPT/Codex. **All 25 cases passed**, and the complete offline suite passed **55/55**. I also explain how I worked with ChatGPT, Claude Code, Gemini and Antigravity.
 
 ## Reproduce the software tests
 
